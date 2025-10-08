@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OTel Microservice — Demo Frontend</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 28px; max-width: 720px; }
+    h1 { font-size: 1.6rem; }
+    .card { border: 1px solid #e6e6e6; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+    label { display:block; margin-top:8px; }
+    input[type="text"], input[type="password"] { width: 100%; padding: 8px; margin-top:4px; box-sizing:border-box; }
+    button { margin-top: 10px; padding: 8px 12px; cursor:pointer; }
+    pre { background:#f7f7f7; padding:10px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <h1>OTel Microservice — Demo Frontend</h1>
+
+  <div class="card">
+    <h2>Login (POST /api/login)</h2>
+    <label>Username
+      <input id="username" type="text" value="archisman" />
+    </label>
+    <label>Password
+      <input id="password" type="password" value="pass123" />
+    </label>
+    <button id="loginBtn">Login</button>
+    <p id="loginResult"></p>
+  </div>
+
+  <div class="card">
+    <h2>Hello (GET /api/hello)</h2>
+    <label>Name
+      <input id="helloName" type="text" value="Archisman" />
+    </label>
+    <button id="helloBtn">Say Hello</button>
+    <pre id="helloResult"></pre>
+  </div>
+
+<script>
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  const u = document.getElementById('username').value;
+  const p = document.getElementById('password').value;
+  const res = await fetch('/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: u, password: p })
+  });
+  const body = await res.json();
+  document.getElementById('loginResult').innerText = body.message;
+});
+
+document.getElementById('helloBtn').addEventListener('click', async () => {
+  const n = encodeURIComponent(document.getElementById('helloName').value);
+  const res = await fetch('/api/hello?name=' + n);
+  const text = await res.text();
+  document.getElementById('helloResult').innerText = text;
+});
+</script>
+</body>
+</html>
